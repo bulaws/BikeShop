@@ -69,11 +69,11 @@ class ProductsController extends AbstractController
         if(!$product) {
             throw $this->createNotFoundException();
         }
-        $category = $product->getCategory()->getName();
+        $category = $product->getCategory();
 
         return $this->render("products/product.html.twig", [
             'product' => $product,
-            'category' => $category
+            'category' => $category ? $category->getName() : null
         ]);
     }
 
