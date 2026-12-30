@@ -5,6 +5,7 @@ namespace App\Form;
 use App\Model\Filter;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\SearchType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -25,10 +26,10 @@ class FilterType extends AbstractType
             ->add('search', TextType::class, [
                 'required' => false
             ])
-            ->add('priceFrom', TextType::class, [
+            ->add('priceFrom', NumberType::class, [
                 'required' => false
             ])
-            ->add('priceTo', TextType::class, [
+            ->add('priceTo', NumberType::class, [
                 'required' => false
             ])
             ->add('price',ChoiceType::class, [

@@ -23,24 +23,24 @@ class Filter
         return $this;
     }
 
-    public function getPriceFrom(): ?int
+    public function getPriceFrom(): ?float
     {
         return $this->priceFrom;
     }
 
-    public function setPriceFrom(?int $priceFrom): self
+    public function setPriceFrom(?float $priceFrom): self
     {
         $this->priceFrom = $priceFrom;
 
         return $this;
     }
 
-    public function getPriceTo(): ?int
+    public function getPriceTo(): ?float
     {
         return $this->priceTo;
     }
 
-    public function setPriceTo(?int $priceTo): self
+    public function setPriceTo(?float $priceTo): self
     {
         $this->priceTo = $priceTo;
 
