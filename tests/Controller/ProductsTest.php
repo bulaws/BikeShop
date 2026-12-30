@@ -52,6 +52,33 @@ class ProductsTest extends DatabaseTestCase
         $this->assertListed(['bare']);
     }
 
+    public function testEmptyCategoryShowsEmptyList()
+    {
+        $id = $this->createCategory();
+
+        $this->client->request('GET', '/products-category/'.$id);
+        $this->assertStatus(200);
+        self::assertContains('Товарiв не знайдено', $this->client->getResponse()->getContent());
+
+        $this->client->request('GET', '/products-category/'.($id + 1000000));
+        $this->assertStatus(404);
+    }
+
+    public function testBasketSkipsDeletedProducts()
+    {
+        foreach (['kept', 'deleted'] as $name) {
+            $crawler = $this->client->request('GET', '/products/'.$this->createProduct($name, 100, null, false));
+            $this->client->submit($crawler->selectButton('В корзину')->form());
+        }
+        $this->db->delete('product', ['name' => $this->prefix.'deleted']);
+
+        $crawler = $this->client->request('GET', '/basket');
+
+        $this->assertStatus(200);
+        self::assertCount(1, $crawler->filter('#products tbody tr'));
+        $this->assertListed(['kept']);
+    }
+
     public function testPriceFilterUsesDecimals()
     {
         $this->createProduct('cheap', 10.20);
