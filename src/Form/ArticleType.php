@@ -20,8 +20,8 @@ class ArticleType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder
-            ->add('Name', TextType::class, ['attr' => ['class' => 'form-control']])
-            ->add('Text', TextareaType::class, ['attr' => ['class' => 'form-control']])
+            ->add('name', TextType::class, ['attr' => ['class' => 'form-control']])
+            ->add('text', TextareaType::class, ['attr' => ['class' => 'form-control']])
             ->add('Author', TextType::class, ['attr' => ['class' => 'form-control']])
             ->add('Save', SubmitType::class, [
                 'label' => 'Зберегти',
