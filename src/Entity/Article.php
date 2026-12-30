@@ -8,6 +8,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ORM\Entity(repositoryClass="App\Repository\ArticleRepository")
+ * @ORM\HasLifecycleCallbacks()
  * @UniqueEntity("name")
  */
 class Article
@@ -45,6 +46,14 @@ class Article
     private $updateAt;
 
     public function __construct()
+    {
+        $this->updateAt = new \DateTime();
+    }
+
+    /**
+     * @ORM\PreUpdate()
+     */
+    public function refreshUpdateAt(): void
     {
         $this->updateAt = new \DateTime();
     }
