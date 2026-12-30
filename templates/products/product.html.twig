@@ -20,7 +20,10 @@
                         <td> {{ product.price }} </td>
                         <td> {{ product.description }} </td>
                         <td>
-                            <a href="/basket/{{ product.id }}" class="btn btn-light">В корзину</a>
+                            <form method="post" action="{{ path('addToBascet', {id: product.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('basket') }}">
+                                <button type="submit" class="btn btn-light">В корзину</button>
+                            </form>
                         </td>
                     </tr>
                 </tbody>

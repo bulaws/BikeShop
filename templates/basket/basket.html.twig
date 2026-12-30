@@ -28,7 +28,10 @@
                             </td>
                             <td>
                             <td>
-                                <a href="/basket/delete/{{ product.id }}" class="btn btn-dark">Видалити</a>
+                                <form method="post" action="{{ path('deleteFromBascet', {id: product.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('basket') }}">
+                                    <button type="submit" class="btn btn-dark">Видалити</button>
+                                </form>
                             </td>
                             </td>
                         </tr>

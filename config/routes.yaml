@@ -61,6 +61,7 @@ updateArticle:
 deleteArticle:
     path: /admin/article/delete/{id}
     controller: App\Controller\Admin\AdminBlogController::deleteArticle
+    methods: [POST]
 
 basket:
     path: /basket
@@ -69,7 +70,9 @@ basket:
 addToBascet:
     path: /basket/{id}
     controller: App\Controller\Web\BasketController::addToBasket
+    methods: [POST]
 
 deleteFromBascet:
     path: /basket/delete/{id}
     controller: App\Controller\Web\BasketController::deleteFromBasket
+    methods: [POST]
