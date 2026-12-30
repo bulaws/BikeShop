@@ -24,7 +24,7 @@
                             <td> {{ product.price }} </td>
                             <td> {{ product.description }} </td>
                             <td>
-                                <img src="{{ product.productImage.path }}" >
+                                {% if product.productImage %}<img src="{{ product.productImage.path }}" >{% endif %}
                             </td>
                             <td>
                             <td>
