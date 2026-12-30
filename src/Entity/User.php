@@ -47,12 +47,10 @@ class User implements UserInterface, Serializable
 
     private $plainPassword;
 
-    private $roles;
-
-    public function __construct()
-    {
-        $this->roles = ['ROLE_USER'];
-    }
+    /**
+     * @ORM\Column(type="json")
+     */
+    private $roles = [];
 
     public function getId()
     {
@@ -125,10 +123,19 @@ class User implements UserInterface, Serializable
             $this->password
             ) = unserialize($serialized);
     }
-    public function getRoles()
+    public function getRoles(): array
     {
-        return $this->roles;
+        // Every user has at least ROLE_USER
+        return array_values(array_unique(array_merge($this->roles, ['ROLE_USER'])));
     }
+
+    public function setRoles(array $roles): self
+    {
+        $this->roles = $roles;
+
+        return $this;
+    }
+
     public function getSalt()
     {
         return null;
