@@ -28,7 +28,6 @@ class ProductRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('p')
             ->andWhere('p.category = :val')
             ->setParameter('val', $category_id)
-            ->setMaxResults(5)
             ->getQuery()
             ->getResult()
         ;
@@ -38,19 +37,7 @@ class ProductRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('p')
             ->leftJoin('p.productImage', 'c')
-            ->andWhere('c.product = p.id')
-            ->getQuery()
-            ->getResult()
-            ;
-    }
-
-    public function JoinedToProductImageById($id)
-    {
-        return $this->createQueryBuilder('p')
-            ->leftJoin('p.productImage', 'c')
-            ->where('c.product = p.id')
-            ->andWhere('p.id = val')
-            ->setParameter('val', $id)
+            ->addSelect('c')
             ->getQuery()
             ->getResult()
             ;
@@ -60,7 +47,7 @@ class ProductRepository extends ServiceEntityRepository
     {
         $query = $this->createQueryBuilder('p')
             ->leftJoin('p.productImage', 'c')
-            ->where('c.product = p.id')
+            ->addSelect('c')
             ;
         if($filter->getSearch()) {
             $query->andWhere('p.name LiKE :name')

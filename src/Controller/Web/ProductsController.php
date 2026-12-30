@@ -69,11 +69,11 @@ class ProductsController extends AbstractController
         if(!$product) {
             throw $this->createNotFoundException();
         }
-        $category = $product->getCategory()->getName();
+        $category = $product->getCategory();
 
         return $this->render("products/product.html.twig", [
             'product' => $product,
-            'category' => $category
+            'category' => $category ? $category->getName() : null
         ]);
     }
 
@@ -84,14 +84,14 @@ class ProductsController extends AbstractController
      */
     public function showProductsCategory(int $categoryId): Response
     {
-        /** @var ProductRepository $products */
-        $products = $this->getDoctrine()
-            ->getRepository(Product::class);
-        $products = $products->findByIdCategory($categoryId);
+        $doctrine = $this->getDoctrine();
 
-        if(!$products) {
+        if(!$doctrine->getRepository(ProductCategory::class)->find($categoryId)) {
             throw $this->createNotFoundException();
         }
+
+        $products = $doctrine->getRepository(Product::class)
+            ->findByIdCategory($categoryId);
 
         return $this->render("products/productsCategory.html.twig", [
             'products' => $products,

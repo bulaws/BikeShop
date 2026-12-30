@@ -15,8 +15,11 @@ class BasketList
         $basketList = [];
         if (!empty($productsIdList)) {
             foreach ($productsIdList as $id => $value) {
-
-                $basketList[] = $this->getProduct($id, $doctrine);
+                $product = $this->getProduct($id, $doctrine);
+                // The product may have been deleted since it was added
+                if ($product) {
+                    $basketList[] = $product;
+                }
             }
         }
         return $basketList;

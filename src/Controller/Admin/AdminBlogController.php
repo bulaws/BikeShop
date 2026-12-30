@@ -8,6 +8,7 @@ use App\Traits\ArticleTrait;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class AdminBlogController extends AbstractController
@@ -86,10 +87,10 @@ class AdminBlogController extends AbstractController
         ]);
     }
 
-    public function deleteArticle(Article $article)
+    public function deleteArticle(Request $request, Article $article)
     {
-        if ($article === null) {
-            return $this->redirectToRoute('adminBlog');
+        if (!$this->isCsrfTokenValid('delete-article-'.$article->getId(), $request->request->get('_token'))) {
+            throw new AccessDeniedHttpException('Invalid CSRF token.');
         }
         $em = $this->getDoctrine()->getManager();
         $em->remove($article);

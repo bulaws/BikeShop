@@ -3,9 +3,13 @@
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ORM\Entity(repositoryClass="App\Repository\ArticleRepository")
+ * @ORM\HasLifecycleCallbacks()
+ * @UniqueEntity("name")
  */
 class Article
 {
@@ -18,16 +22,21 @@ class Article
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
+     * @Assert\NotBlank()
+     * @Assert\Length(max=255)
      */
     private $name;
 
     /**
      * @ORM\Column(type="text")
+     * @Assert\NotBlank()
      */
     private $text;
 
     /**
      * @ORM\Column(type="string", length=100)
+     * @Assert\NotBlank()
+     * @Assert\Length(max=100)
      */
     private $Author;
 
@@ -37,6 +46,14 @@ class Article
     private $updateAt;
 
     public function __construct()
+    {
+        $this->updateAt = new \DateTime();
+    }
+
+    /**
+     * @ORM\PreUpdate()
+     */
+    public function refreshUpdateAt(): void
     {
         $this->updateAt = new \DateTime();
     }
@@ -51,7 +68,7 @@ class Article
         return $this->name;
     }
 
-    public function setName(string $name): self
+    public function setName(?string $name): self
     {
         $this->name = $name;
 
@@ -63,7 +80,7 @@ class Article
         return $this->text;
     }
 
-    public function setText(string $text): self
+    public function setText(?string $text): self
     {
         $this->text = $text;
 
@@ -75,7 +92,7 @@ class Article
         return $this->Author;
     }
 
-    public function setAuthor(string $Author): self
+    public function setAuthor(?string $Author): self
     {
         $this->Author = $Author;
 

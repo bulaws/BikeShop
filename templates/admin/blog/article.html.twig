@@ -26,7 +26,10 @@
                         <a href="/admin/article/update/{{ article.id }}" class="btn btn-dark">Редагувати</a>
                     </td>
                     <td>
-                        <a href="/admin/article/delete/{{ article.id }}" class="btn btn-danger">Видалити</a>
+                        <form method="post" action="{{ path('deleteArticle', {id: article.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-article-' ~ article.id) }}">
+                            <button type="submit" class="btn btn-danger">Видалити</button>
+                        </form>
                     </td>
                 </tr>
             </tbody>

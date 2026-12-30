@@ -4,7 +4,6 @@ namespace App\Repository;
 
 use App\Entity\PageContent;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Exception;
 use Symfony\Bridge\Doctrine\RegistryInterface;
 
 
@@ -23,19 +22,6 @@ class PageContentRepository extends ServiceEntityRepository
 
     public function findByPageName($pageName): ?PageContent
     {
-        $query = null;
-
-        try {
-            $query = $this->createQueryBuilder('p')
-                ->andWhere('p.pageName = :val')
-                ->setParameter('val', $pageName)
-                ->getQuery()
-                ->getOneOrNullResult()
-            ;
-        } catch (Exception $e) {
-            return null;
-        }
-
-        return $query;
+        return $this->findOneBy(['pageName' => $pageName]);
     }
 }
